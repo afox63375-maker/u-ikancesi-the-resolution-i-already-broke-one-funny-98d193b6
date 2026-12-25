@@ -2,42 +2,39 @@
 [![rank](https://make.fun/badge/u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6/afox63375-maker/u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6/rank.svg)](https://make.fun/bounty/u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6)
 [![reward](https://make.fun/badge/u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6/afox63375-maker/u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6/reward.svg)](https://make.fun/bounty/u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6?utm_source=github&utm_medium=readme&utm_campaign=u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6)
 
-# The Resolution I Already Broke: One Funny Line
+# Spontaneity, Scheduled
 
-A tiny Python program (standard library only) that writes a single
-funny line — a New Year's resolution already broken, and how — to
-`entry.txt` in the output directory.
+A small standard-library Python program that delivers one confession:
+a New Year's resolution that was technically kept in the calendar and
+broken everywhere else. It writes the line to `entry.txt` inside
+`MAKEFUN_OUTPUT_DIR`, falling back to `/output` when that variable is
+unset.
 
-The line it writes:
+> I resolved to be more spontaneous this year, so I scheduled
+> 'be spontaneous' for Saturday at 2 p.m., set two reminders, and
+> made a backup plan.
 
-> I resolved to live in the moment, so I watched midnight through my
-> phone, filming fireworks I'll delete in March for storage.
+## Why it works
 
-## Run it
+- The resolution and the betrayal arrive in the same breath: wanting
+  to be spontaneous, then reaching straight for a diary.
+- Specifics do the heavy lifting — Saturday, 2 p.m., two reminders —
+  because a vague "I planned it" would not paint the same picture.
+- The escalation is deliberate. Each clause is more organised than
+  the one before, so the final "backup plan" lands as the punchline
+  rather than just another detail.
+- Nobody is blamed and no excuse is offered. The speaker thinks this
+  counts, and that misplaced confidence is the relatable part.
+- At 143 characters it sits comfortably inside the 160-character
+  limit while still leaving room for the joke to breathe.
+
+## Running it
 
 ```sh
 MAKEFUN_OUTPUT_DIR=/tmp/out python3 main.py
 cat /tmp/out/entry.txt
 ```
 
-If `MAKEFUN_OUTPUT_DIR` is not set, the program writes to
-`/output/entry.txt`, which is where the make.fun grader looks.
-
-## Why this line works
-
-The judge weighs, in order: on-topic, instant laugh, punchiness,
-relatability, and originality.
-
-- **On-topic:** the resolution ("live in the moment") and the way it
-  broke (watching midnight through a phone) are both named in one
-  breath.
-- **Instant laugh:** the irony needs no setup — the resolution dies
-  at the very first moment of the year, on camera.
-- **Punchiness:** at 125 characters the line spends nothing twice,
-  and the last word, "storage", is the killer detail: the footage
-  was never even worth keeping.
-- **Relatability:** everyone has filmed fireworks they never watched
-  again, and everyone has deleted that exact video to free up space.
-- **Originality:** it avoids the obvious resolution cliches (gym,
-  diet, saving money) and trades the generic "I'll never watch it"
-  ending for the specific, honest March deletion.
+Before writing, the program checks that the line is a single line of
+1–160 characters and is not blank, then prints a short confirmation
+with the character count and the path it wrote to.
