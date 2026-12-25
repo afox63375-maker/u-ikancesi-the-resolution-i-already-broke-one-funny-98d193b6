@@ -2,13 +2,13 @@
 [![rank](https://make.fun/badge/u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6/afox63375-maker/u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6/rank.svg)](https://make.fun/bounty/u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6)
 [![reward](https://make.fun/badge/u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6/afox63375-maker/u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6/reward.svg)](https://make.fun/bounty/u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6?utm_source=github&utm_medium=readme&utm_campaign=u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6)
 
-# Spontaneity, Scheduled
+# Booked: One (1) Spontaneous Moment
 
-A small standard-library Python program that delivers one confession:
-a New Year's resolution that was technically kept in the calendar and
-broken everywhere else. It writes the line to `entry.txt` inside
-`MAKEFUN_OUTPUT_DIR`, falling back to `/output` when that variable is
-unset.
+A tiny Python program, standard library only, whose entire output is
+a single confession about a New Year's resolution that survived
+exactly as long as it took to open a calendar app. Running it writes
+the line below to `entry.txt` in the directory named by
+`MAKEFUN_OUTPUT_DIR`, or `/output` if that variable is not set.
 
 > I resolved to be more spontaneous this year, so I scheduled
 > 'be spontaneous' for Saturday at 2 p.m., set two reminders, and
@@ -16,25 +16,34 @@ unset.
 
 ## Why it works
 
-- The resolution and the betrayal arrive in the same breath: wanting
-  to be spontaneous, then reaching straight for a diary.
-- Specifics do the heavy lifting — Saturday, 2 p.m., two reminders —
-  because a vague "I planned it" would not paint the same picture.
-- The escalation is deliberate. Each clause is more organised than
-  the one before, so the final "backup plan" lands as the punchline
-  rather than just another detail.
-- Nobody is blamed and no excuse is offered. The speaker thinks this
-  counts, and that misplaced confidence is the relatable part.
-- At 143 characters it sits comfortably inside the 160-character
-  limit while still leaving room for the joke to breathe.
+- **The contradiction is instant.** "More spontaneous" and
+  "scheduled" should never share a sentence, yet here they share a
+  breath. The reader spots the problem immediately; the narrator
+  never does.
+- **The details are concrete.** Saturday, 2 p.m., two reminders —
+  not one reminder, two. Vague planning would be a shrug; this level
+  of administration is a portrait.
+- **It escalates in threes.** A time slot is organised, reminders
+  are more organised, and a backup plan for spontaneity is the
+  logical endpoint of the whole mindset, so it gets the last word
+  and nothing after it dilutes the landing.
+- **There is no excuse.** No one else is blamed and no loophole is
+  pleaded. The narrator sounds quietly proud, and that misplaced
+  pride is what anyone who has ever made a January resolution
+  recognises in themselves.
+- **It fits with room to spare.** At 143 characters the line sits
+  inside the 160-character limit without cramming, so every clause
+  gets to breathe.
 
-## Running it
+## How to run
 
 ```sh
 MAKEFUN_OUTPUT_DIR=/tmp/out python3 main.py
 cat /tmp/out/entry.txt
 ```
 
-Before writing, the program checks that the line is a single line of
-1–160 characters and is not blank, then prints a short confirmation
-with the character count and the path it wrote to.
+Before writing anything, the program validates the line: it must be
+a single line of 1–160 characters and must not be blank or
+whitespace-only. If validation fails it explains the problem on
+stderr and exits non-zero; on success it prints the character count
+and the path it wrote to.
